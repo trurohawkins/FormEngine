@@ -5,8 +5,8 @@ Debugger *debug;
 Debugger *makeDebugger(float uix, float uiy) {
 	Debugger *db = calloc(1, sizeof(Debugger));
 	db->on =  false;
-	db->size[0] = 32;
-	db->size[1] =  10;
+	db->size[0] = 30;
+	db->size[1] =  30;
 	db->textBox = createTextBox(db->size[0], db->size[1], "debug");
 	db->pos[0] = uix;
 	db->pos[1] = uiy;

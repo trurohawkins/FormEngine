@@ -71,7 +71,8 @@ Form *makeBlock() {
 	Form *block = makeForm(BLOCK);
 	Nub *ren = growRenderNub(block, block, renderBlock);
 	MoveVars *mv = makeMover(block);
-
+	initStats(block, 1);
+	addStat(block, 0, randPercent());
 	return block;
 }
 
@@ -80,6 +81,7 @@ Form *placeBlock(int x, int y) {
 	if (block) {
 		placeForm(block, x, y);
 	}
+	return block;
 }
 
 void *renderBlock(void *data) {

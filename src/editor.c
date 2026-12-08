@@ -120,22 +120,24 @@ void renderContextMenu(Editor *e) {
 
 	World *w = getWorld();
 	Cell *cell = getCell(e->cursor.x, e->cursor.y);
-	char content[CONTENT_SIZE];
-	int size = 40;
-	for (int i = 0; i < FORMS_PER_CELL; i++) {
-		Button *butt = getButton(e->contextMenu, 0, i);
-		reco.index = butt->textBox;
-		Form *f = cell->within[i];
-		char entry[40];
-		int written = 0;
-		if (f) {
-			written = snprintf(entry, 40, "[%i] Type: %i\n%p", i, f->id, f);
-		} else {
-			written = snprintf(entry, 40, "[%i] ------       ", i);
+	if (cell) {
+		char content[CONTENT_SIZE];
+		int size = 40;
+		for (int i = 0; i < FORMS_PER_CELL; i++) {
+			Button *butt = getButton(e->contextMenu, 0, i);
+			reco.index = butt->textBox;
+			Form *f = cell->within[i];
+			char entry[40];
+			int written = 0;
+			if (f) {
+				written = snprintf(entry, 40, "[%i] Type: %i\n%p", i, f->id, f);
+			} else {
+				written = snprintf(entry, 40, "[%i] ------       ", i);
+			}
+			memset(reco.data, 0, RENDER_BUFFER_SIZE);
+			memcpy(reco.data, entry, written);
+			addRenderCommand(reco);
 		}
-		memset(reco.data, 0, RENDER_BUFFER_SIZE);
-		memcpy(reco.data, entry, written);
-		addRenderCommand(reco);
 	}
 	addMenu(e->contextMenu);
 }

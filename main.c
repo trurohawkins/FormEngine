@@ -14,12 +14,13 @@ int main(int argc, char **argv) {
 	};
 	cookBook.recipes[1] = (FormRecipe){"Block", placeBlock, removeForm, freeForm};
 	cookBook.recipes[2] = (FormRecipe){"Goal", placeGoal, removeForm, freeForm};
-	initLevels(2);
+	initLevels(3);
 	makeLevel("lvl00.bin", 0);
 	makeLevel("lvl01.bin", 0);
+	makeLevel("lvl02.bin", 0);
 	startWorld(true, true);
-	makeDebugger(0.15, 0.5);
-	setDebugger(true);
+	//makeDebugger(0.15, 0.5);
+	//setDebugger(true);
 	int poo = 10;
 	debugPrintf("the dirty mr. fartpoo = %i\n", poo);
 
@@ -29,9 +30,6 @@ int main(int argc, char **argv) {
 		makeWorld(worldX, worldY);
 		Form *guy = makeGuy();
 		placeForm(guy, spawnPos[0], spawnPos[1]);
-
-		Form *block = makeBlock();
-		placeForm(block, 15, 10);
 	}
 
 	setViewDimension(worldX, worldY);

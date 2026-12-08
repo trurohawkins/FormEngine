@@ -46,7 +46,8 @@ bool loadNextLevel() {
 }
 
 bool reloadLevel() {
-	if (curLevel >= 0 && curLevel < maxLevels) {
+	debugPrintf("reloading level, curLevel: %i maxLevel: %i\n", curLevel, maxLevels);
+	if (maxLevels > 0 && curLevel >= 0 && curLevel < maxLevels) {
 		endLevel();
 		return loadLevel(curLevel);
 	}
