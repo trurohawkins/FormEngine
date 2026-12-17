@@ -125,8 +125,8 @@ clean:
 	rm -f *.o *.d
 	git submodule foreach '$(MAKE) clean'
 
-fclean:
-	rm -f $(TARGET) *.o *.d $(LIBDIR)libFormEngine.a lsan.supp
+fclean: clean
+	rm -f $(TARGET) $(LIBDIR)libFormEngine.a lsan.supp
 	git submodule foreach '$(MAKE) fclean'
 
 fixTerminal:

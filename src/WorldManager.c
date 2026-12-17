@@ -8,16 +8,16 @@ pthread_t outputThread;
 
 
 bool startWorld(int graphics, int audio) {
+	initCore(receiveEvent);
+
 	srand(time(NULL));
 	initDirections();
 
-	initCore();
-
-	initGame();
+	initGameCore();
 
 	initTermInput();
 	if (graphics > 0) {
-		initScreen();
+		initTUI();
 	}
 	if (audio > 0) {
 		initAudio();
@@ -33,12 +33,17 @@ bool startWorld(int graphics, int audio) {
 void runWorld() {
 	gameLoop = &formLoop;
 	resizeScreen = &screenChanged;
+	while (checkRunning()) {
+		updateCore();
+	}
+	/*
 	gameThread = createThread(runGame, NULL, false);
 	outputThread = 0;
 	if (runGraphics > 0) {
 		 outputThread = createThread(outputLoop, NULL, false);
 	}
 	coreLoop();
+	*/
 }
 
 
@@ -61,16 +66,18 @@ void screenChanged(int x, int y) {
 
 bool endWorld() {
 	freeWorld();
+	/*
 	pthread_join(gameThread, NULL);
 	if (runGraphics > 0) {
 		pthread_join(outputThread, NULL);
 	}
+	*/
 	
 	exitCore();
-	closeGame();
+	//closeGame();
 	exitTermInput();
 	if (runGraphics > 0) {
-		exitScreen();
+		//exitScreen();
 	}
 	if (runAudio > 0) {
 		endAudio();
